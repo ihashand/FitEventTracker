@@ -1,9 +1,14 @@
 ﻿using FitEventTracker.Models;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
+using FitEventTracker.Areas.Identity.Data;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 
 namespace FitEventTracker.Controllers
 {
+    // with this atribute acces only for users
+    [Authorize]
     public class HomeController : Controller
     {
         private readonly ILogger<HomeController> _logger;
@@ -12,7 +17,6 @@ namespace FitEventTracker.Controllers
         {
             _logger = logger;
         }
-
         public IActionResult Index()
         {
             return View();
