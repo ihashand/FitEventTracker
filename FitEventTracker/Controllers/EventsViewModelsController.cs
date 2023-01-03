@@ -7,9 +7,11 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using FitEventTracker.Data;
 using FitEventTracker.Models;
+using Microsoft.AspNetCore.Authorization;
 
 namespace FitEventTracker.Controllers
 {
+    [Authorize]
     public class EventsViewModelsController : Controller
     {
         private readonly FitEventTrackerDbContext _context;
