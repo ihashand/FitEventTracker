@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+using FitEventTracker.Models;
 
 namespace FitEventTracker.Data;
 
@@ -19,4 +20,6 @@ public class FitEventTrackerDbContext : IdentityDbContext<FitEventTrackerUser>
         // For example, you can rename the ASP.NET Identity table names and more.
         // Add your customizations after calling base.OnModelCreating(builder);
     }
+
+    public DbSet<FitEventTracker.Models.EventsViewModel> EventsViewModel { get; set; }
 }
