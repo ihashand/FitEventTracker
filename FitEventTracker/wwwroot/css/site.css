@@ -58,3 +58,8 @@ div.input-group-text {
 div.form-group {
     padding: 5px;
 }
+
+.btn-info {
+    background-color: #eff2f2;
+    border-color: #eff2f2;
+}
