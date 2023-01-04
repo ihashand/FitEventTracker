@@ -1,65 +1,65 @@
-html {
-  font-size: 14px;
-}
-
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-html {
-  position: relative;
-  min-height: 100%;
-}
-
 body {
-  margin-bottom: 60px;
-    font-family: "Roboto", sans-serif;
+    font-family: 'Rubik', sans-serif;
+    height: 100% !important;
+    background-color: #3F51B5 !important;
 }
 
-/*for tab control*/
-div.login-logout-tab div.card-header {
-    padding: 0px 0px 12px 0px;
+
+#star {
+    margin-left: -5px !important;
+    vertical-align: bottom !important;
+    opacity: 0.5;
 }
 
-div.login-logout-tab ul.nav-tabs {
-    margin: 0px 0px -12px 0px;
+
+.more {
+    opacity: 0.5 !important;
 }
 
-div.login-logout-tab li.nav-item {
-    width: 50%;
+.btn:hover {
+    color: black !important;
 }
 
-div.login-logout-tab a.nav-link {
-    font-size: 25px;
-    color: #495057;
-    text-align: center;
+.vl {
+    margin: 8px !important;
+    width: 2px;
+    border-right: 1px solid #aaaaaa;
+    height: 25px;
 }
 
-div.card-content {
-    padding: 20px 30px;
+
+#plus {
+    opacity: 0.8;
 }
 
-/*login form*/
-div.login-form-icon {
-    text-align: center;
+
+.card {
+    border-radius: 10px !important;
 }
 
-div.input-group {
-    padding: 3px 3px;
+a:hover {
+    background-color: #ccc !important;
 }
 
-div.input-group-text {
-    margin-top: 3px;
-    margin-right: 5px;
+
+
+.btn-outlined:active {
+    color: #FFF;
+    border-color: #fff !important;
 }
 
-div.form-group {
-    padding: 5px;
+
+img {
+    cursor: pointer;
+    overflow: visible;
 }
 
-.btn-info {
-    background-color: #eff2f2;
-    border-color: #eff2f2;
+.btn:focus,
+.btn:active {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.container {
+    margin-top: 10px !important;
 }
