@@ -3,6 +3,7 @@ using FitEventTracker.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using PagedList;
 
 namespace FitEventTracker.Controllers
 {
@@ -16,11 +17,15 @@ namespace FitEventTracker.Controllers
             _context = context;
         }
 
-        // GET: EventsViewModels
-        public async Task<IActionResult> Index()
+
+        // GET: EventsViewModels 
+        public async Task<IActionResult> Index(int pageNumber = 1)
         {
-              return View(await _context.EventsViewModel.ToListAsync());
+            var test = _context.EventsViewModel.AsQueryable();
+
+            return View(await PaginatedList<EventsViewModel>.CreateAsync(test, pageNumber, 3 ));
         }
+
 
         // GET: EventsViewModels/Details/5
         public async Task<IActionResult> Details(Guid? id)
@@ -142,14 +147,14 @@ namespace FitEventTracker.Controllers
             {
                 _context.EventsViewModel.Remove(eventsViewModel);
             }
-            
+
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
 
         private bool EventsViewModelExists(Guid id)
         {
-          return _context.EventsViewModel.Any(e => e.Id == id);
+            return _context.EventsViewModel.Any(e => e.Id == id);
         }
     }
 }
