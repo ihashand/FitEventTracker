@@ -12,11 +12,11 @@
     @if (SignInManager.IsSignedIn(User))
     {
         <li class="nav-item">
-            <a id="manage" class="nav-link text-dark" style="margin-top: 13px;margin-right: 10px" asp-area="Identity" asp-page="/Account/Manage/Index" title="Manage">
+            <a id="manage" class="nav-link text-dark" style="margin-top: 10px;margin-right: 20px" asp-area="Identity" asp-page="/Account/Manage/Index" title="Manage">
                  <i class="fa fa-gear fa-spin" style="font-size: 24px"></i>
             </a>
         </li>
-        <li class="nav-item">
+        <li class="nav-item" style="margin-top: 7px">
             <form id="logoutForm" class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "EventsViewModels", new { area = "" })">
                 <a href="#" class="btn btn-info btn-lg">
                     <span class="glyphicon glyphicon-log-out"></span> 

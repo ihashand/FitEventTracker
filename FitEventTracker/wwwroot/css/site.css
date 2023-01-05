@@ -4,13 +4,11 @@ body {
     background-color: #D5D5D5 !important;
 }
 
-
 #star {
     margin-left: -5px !important;
     vertical-align: bottom !important;
     opacity: 0.5;
 }
-
 
 .more {
     opacity: 0.5 !important;
@@ -27,27 +25,22 @@ body {
     height: 25px;
 }
 
-
 #plus {
     opacity: 0.8;
 }
 
-
 .card {
-    border-radius: 10px !important;
+    border-radius: 13px !important;
 }
 
 a:hover {
     background-color: #ccc !important;
 }
 
-
-
 .btn-outlined:active {
     color: #FFF;
     border-color: #fff !important;
 }
-
 
 img {
     cursor: pointer;
@@ -61,5 +54,5 @@ img {
 }
 
 .container {
-    margin-top: 10px !important;
+    margin-top: 5px !important;
 }
