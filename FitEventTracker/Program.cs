@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using FitEventTracker.Data;
 var builder = WebApplication.CreateBuilder(args);
-var connectionString = builder.Configuration.GetConnectionString("FitEventTrackerDbContextConnection") ?? throw new InvalidOperationException("Connection string 'FitEventTrackerDbContextConnection' not found.");
+var connectionString = builder.Configuration.GetConnectionString("FitEventTracker") ?? throw new InvalidOperationException("Connection string 'FitEventTrackerDbContextConnection' not found.");
 
 builder.Services.AddDbContext<FitEventTrackerDbContext>(options =>
     options.UseSqlServer(connectionString));
