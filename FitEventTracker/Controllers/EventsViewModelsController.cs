@@ -1,27 +1,36 @@
 ﻿using FitEventTracker.Data;
 using FitEventTracker.Models;
+using FitEventTracker.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using PagedList;
+using System.Security.Claims;
 
 namespace FitEventTracker.Controllers
 {
     [Authorize]
     public class EventsViewModelsController : Controller
     {
+        private readonly IUsersService _usersService;
+        private readonly IEventsService _eventsService;
         private readonly FitEventTrackerDbContext _context;
 
-        public EventsViewModelsController(FitEventTrackerDbContext context)
+        public EventsViewModelsController(FitEventTrackerDbContext context, IUsersService userServices, IEventsService eventServices)
         {
             _context = context;
+            _eventsService = eventServices;
+            _usersService = userServices;
         }
 
 
         // GET: EventsViewModels 
         public async Task<IActionResult> Index(int pageNumber = 1)
         {
+            var CurrentUser = await _usersService.GetCurrentLoggedInUserAsync();
+
             var test = _context.EventsViewModel.AsQueryable();
+
+            ViewData["CurrentUser"] = CurrentUser;
 
             return View(await PaginatedList<EventsViewModel>.CreateAsync(test, pageNumber, 3 ));
         }

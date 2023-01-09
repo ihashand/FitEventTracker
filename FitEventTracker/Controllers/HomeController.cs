@@ -20,6 +20,8 @@ namespace FitEventTracker.Controllers
         }
         public IActionResult Index()
         {
+            ViewData["UserName"] = User.Identity.Name;
+
             return View();
         }
 
