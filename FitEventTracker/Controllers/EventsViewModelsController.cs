@@ -1,9 +1,12 @@
-﻿using FitEventTracker.Data;
+﻿using FitEventTracker.Areas.Identity.Data;
+using FitEventTracker.Data;
 using FitEventTracker.Models;
 using FitEventTracker.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using MvcPaging;
+using PagedList;
 using System.Security.Claims;
 
 namespace FitEventTracker.Controllers
@@ -26,18 +29,15 @@ namespace FitEventTracker.Controllers
         // GET: EventsViewModels 
         public async Task<IActionResult> Index(int pageNumber = 1)
         {
-            var CurrentUser = await _usersService.GetCurrentLoggedInUserAsync();
-
             var test = _context.EventsViewModel.AsQueryable();
 
-            ViewData["CurrentUser"] = CurrentUser;
 
             return View(await PaginatedList<EventsViewModel>.CreateAsync(test, pageNumber, 3 ));
         }
 
 
         // GET: EventsViewModels/Details/5
-        public async Task<IActionResult> Details(Guid? id)
+        public async Task<IActionResult> Details(Guid? id, int userPageNumber = 1, int ownerPageNumber = 1)
         {
             if (id == null || _context.EventsViewModel == null)
             {
@@ -50,6 +50,18 @@ namespace FitEventTracker.Controllers
             {
                 return NotFound();
             }
+
+            // Get owners
+            var owners = await _eventsService.GetEventOwners(eventsViewModel.Id);
+            var ownersQueryable = owners.AsQueryable();
+            var ownersList = await PaginatedList<FitEventTrackerUser>.CreateAsync(ownersQueryable, ownerPageNumber, 3);
+            ViewData["OwnersList"] = ownersList;
+
+            // Get possible users
+            var users = await _eventsService.GetEventUsers(eventsViewModel.Id);
+            var usersQueryable = users.AsQueryable();
+            var usersList = await PaginatedList<FitEventTrackerUser>.CreateAsync(usersQueryable, userPageNumber, 3);
+            ViewData["UsersList"] = usersList;
 
             return View(eventsViewModel);
         }
@@ -67,27 +79,69 @@ namespace FitEventTracker.Controllers
         {
             if (ModelState.IsValid)
             {
+                // Setup id to eventmodel
                 eventsViewModel.Id = Guid.NewGuid();
                 _context.Add(eventsViewModel);
+
+                // Set current user to become owner of event
+                var CurrentUser = await _usersService.GetCurrentUserAsync();
+                var OwnerEvent = new OwnerEvent
+                {
+                    Owner = await _usersService.GetCurrentUserAsync(),
+                    Event = eventsViewModel
+                };
+                _context.OwnerEvents.Add(OwnerEvent);
+                CurrentUser.OwnerEvents.Add(OwnerEvent);
+                eventsViewModel.OwnerEvents.Add(OwnerEvent);
+
+
+                // Save db changes and return to main page
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
+            } 
+            else
+            {
+                // Send errors
+                foreach(var value in ModelState.Values)
+                {
+                    foreach(var error in value.Errors)
+                    {
+                        ModelState.AddModelError(String.Empty, error.ErrorMessage);
+                    }
+                }
             }
+
             return View(eventsViewModel);
         }
 
         // GET: EventsViewModels/Edit/5
-        public async Task<IActionResult> Edit(Guid? id)
+        public async Task<IActionResult> Edit(Guid? id, int userPageNumber = 1, int ownerPageNumber = 1)
         {
+            // Id request validation
             if (id == null || _context.EventsViewModel == null)
             {
                 return NotFound();
             }
 
+            // Retrieve event
             var eventsViewModel = await _context.EventsViewModel.FindAsync(id);
             if (eventsViewModel == null)
             {
                 return NotFound();
             }
+
+            // Get owners
+            var owners = await _eventsService.GetEventOwners(eventsViewModel.Id);
+            var ownersQueryable = owners.AsQueryable();
+            var ownersList = await PaginatedList<FitEventTrackerUser>.CreateAsync(ownersQueryable, ownerPageNumber, 3);
+            ViewData["OwnersList"] = ownersList;
+
+            // Get possible users
+            var users = await _eventsService.GetEventUsers(eventsViewModel.Id);
+            var usersQueryable = users.AsQueryable();
+            var usersList = await PaginatedList<FitEventTrackerUser>.CreateAsync(usersQueryable, userPageNumber, 3);
+            ViewData["UsersList"] = usersList;
+
             return View(eventsViewModel);
         }
 

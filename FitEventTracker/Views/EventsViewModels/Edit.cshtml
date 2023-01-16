@@ -1,10 +1,14 @@
-﻿@model FitEventTracker.Models.EventsViewModel
+﻿@using FitEventTracker.Areas.Identity.Data
+@using PagedList.Mvc
+
+@model FitEventTracker.Models.EventsViewModel
 
 @{
     ViewData["Title"] = "Edit";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
+<!--  Binded model data  -->
 <h4>Edit event</h4>
 <hr />
 <div class="row">
@@ -44,9 +48,156 @@
     </div>
 </div>
 
-<div>
-    <a asp-action="Index">Back</a>
+<!-- Add owner -->
+<h2>Owners of event</h2>
+@using (Html.BeginForm("AddOwnerToEvent", "FitEventTrackerUser", FormMethod.Post))
+{
+<table cellpadding="5">
+    <tr>
+        <td>OwnerMail:</td>
+        <td>@Html.TextBox("ownerEmail")</td>
+
+        <td><input type="hidden" id="eventid" name="eventid" value="@Model.Id"></td>
+    </tr>
+     
+</table>
+<input type="submit" value="Add"/>
+}
+
+<!-- Owners list -->
+<table class="table">
+    <tr>
+        <th>
+            First Name
+        </th>
+        <th>
+            Last Name
+        </th>
+        <th>
+            Email
+        </th>
+        <th>
+            Actions
+        </th>
+    </tr>
+
+@foreach (var user in @ViewData["OwnersList"] as PaginatedList<FitEventTrackerUser>) 
+{
+    <tr>
+        <td> @user.FirstName </td>        
+
+        <td> @user.LastName </td>        
+
+        <td> @user.Email </td>        
+
+        <td>
+            <a asp-controller="FitEventTrackerUser" asp-action="Profile" asp-route-userid="@user.Id"> ShowProfile </a> |
+            <a asp-controller="FitEventTrackerUser" asp-action="RemoveOwnerFromEvent" asp-route-userid="@user.Id" asp-route-eventid="@Model.Id"> Remove </a>
+        </td>
+    </tr>
+}
+
+</table>
+</br>
+@{
+    var ownersList = ViewData["OwnersList"] as PaginatedList<FitEventTrackerUser>;
+    var owners_prevDisabled = !ownersList.PreviousPage ? "disabled" : "";
+    var owners_nextDisabled = !ownersList.NextPage ? "disabled" : "";
+}
+
+<div style="margin-left: 20px">
+<a asp-action="Edit"
+       asp-route-ownerPageNumber="@(ownersList.PageIndex - 1)"
+       class="btn btn-default @owners_prevDisabled">
+        Previus
+    </a>
+    <a asp-action="Edit"
+       asp-route-ownerPageNumber="@(ownersList.PageIndex + 1)"
+       class="btn btn-default @owners_nextDisabled">
+        Next
+    </a>
 </div>
+
+<br />
+
+<!--  Add user  -->
+<h2>Users in event</h2>
+
+@using (Html.BeginForm("AddUserToEvent", "FitEventTrackerUser", FormMethod.Post, new {eventid = @Model.Id }))
+{
+<table cellpadding="5">
+    <tr>
+        <td>UserEmail:</td>
+        <td>@Html.TextBox("userEmail")</td>
+
+        <td><input type="hidden" id="eventid" name="eventid" value="@Model.Id"></td>
+    </tr>
+</table>
+<input type="submit" value="Add"/>
+}
+
+<!--  Users List  -->
+<table class="table">
+    <tr>
+        <th>
+            First Name
+        </th>
+        <th>
+            Last Name
+        </th>
+        <th>
+            Email
+        </th>
+        <th>
+            Actions
+        </th>
+    </tr>
+
+@foreach (var user in @ViewData["UsersList"] as PaginatedList<FitEventTrackerUser>) 
+{
+    <tr>
+        <td> @user.FirstName </td>        
+
+        <td> @user.LastName </td>        
+
+        <td> @user.Email </td>        
+
+        <td>
+            <a asp-controller="FitEventTrackerUser" asp-action="Profile" asp-route-userid="@user.Id"> ShowProfile </a> |
+            <a asp-controller="FitEventTrackerUser" asp-action="RemoveUserFromEvent" asp-route-userid="@user.Id" asp-route-eventid="@Model.Id"> Remove </a>
+        </td>
+    </tr>
+}
+
+</table>
+<br />
+
+@{
+    var usersList = ViewData["UsersList"] as PaginatedList<FitEventTrackerUser>;
+    var users_prevDisabled = !usersList.PreviousPage ? "disabled" : "";
+    var users_nextDisabled = !usersList.NextPage ? "disabled" : "";
+}
+
+<div style="margin-left: 20px">
+<a asp-action="Edit"
+       asp-route-userPageNumber="@(usersList.PageIndex - 1)"
+       class="btn btn-default @users_prevDisabled">
+        Previus
+    </a>
+    <a asp-action="Edit"
+       asp-route-userPageNumber="@(usersList.PageIndex + 1)"
+       class="btn btn-default @users_nextDisabled">
+        Next
+    </a>
+</div>
+
+<br /><br />
+
+<div>
+    <a asp-action="Index" class="btn btn-primary">Back</a>
+</div>
+
+
 
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}

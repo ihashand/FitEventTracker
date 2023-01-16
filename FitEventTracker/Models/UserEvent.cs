@@ -4,7 +4,7 @@ namespace FitEventTracker.Models
 {
     /// <summary>
     /// Class used to define JOIN table of User and Event many to many relationship.
-    /// Not really for use in views/controller
+    /// Do not use is as a model
     /// </summary>
     public class UserEvent
     {

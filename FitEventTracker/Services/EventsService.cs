@@ -1,9 +1,18 @@
-﻿using FitEventTracker.Data;
+﻿using FitEventTracker.Areas.Identity.Data;
+using FitEventTracker.Data;
 using FitEventTracker.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace FitEventTracker.Services
 {
+    public interface IEventsService
+    {
+        public Task<IQueryable<EventsViewModel>> GetAllEventsAsync();
+        public Task<EventsViewModel> GetEventById(Guid eventId);
+        public Task<IQueryable<FitEventTrackerUser>> GetEventUsers(Guid eventId);
+        public Task<IQueryable<FitEventTrackerUser>> GetEventOwners(Guid eventId);
+    }
+
     public class EventsService : IEventsService
     {
         private readonly FitEventTrackerDbContext _context;
@@ -13,58 +22,37 @@ namespace FitEventTracker.Services
             _context = context;
         }
 
-        public async Task AddAsync(EventsViewModel evnt)
+        public async Task<IQueryable<EventsViewModel>> GetAllEventsAsync()
         {
-            if (evnt == null)
-                throw new ArgumentNullException("AddAsync(null) called");
-
-            await _context.EventsViewModel.AddAsync(evnt);
-            await _context.SaveChangesAsync();
+            return _context.EventsViewModel.AsQueryable();
         }
 
-        public async Task<List<EventsViewModel>> GetAllAsync()
-        {
-            return await _context.EventsViewModel.ToListAsync();
-        }
-
-        public async Task<EventsViewModel> GetByIDAsync(Guid id)
+        public async Task<EventsViewModel> GetEventById(Guid id)
         {
             var evnt = await _context.EventsViewModel.SingleOrDefaultAsync(x => x.Id == id);
 
             if (evnt == null)
-                throw new ArgumentNullException("GetByIDAsync(null) called");
+                throw new ArgumentNullException("GetUserByIDAsync(null) called");
             else
                 return evnt;
         }
 
-        public async Task DeleteAsync(Guid id)
+        public async Task<IQueryable<FitEventTrackerUser>> GetEventOwners(Guid eventId)
         {
-            var evnt = await GetByIDAsync(id);
-
-            if (evnt != null)
-            {
-                _context.Remove(evnt);
-                await _context.SaveChangesAsync();
-            }
-            else
-            {
-                throw new ArgumentNullException("DeleteByIDAsync(null) called");
-            }
+            return _context.OwnerEvents
+                .Include(oe => oe.Owner)
+                .Where(oe => oe.EventId == eventId)
+                .Select(oe => oe.Owner)
+                .AsQueryable();
         }
 
-        public async Task UpdateAsync(Guid id, EventsViewModel newEvnt)
+        public async Task<IQueryable<FitEventTrackerUser>> GetEventUsers(Guid eventId)
         {
-            var evnt = await GetByIDAsync(id);
-
-            if (evnt == null)
-            {
-                return;
-            }
-            else
-            {
-                _context.Entry(evnt).CurrentValues.SetValues(newEvnt);
-                await _context.SaveChangesAsync();
-            }
+            return _context.UserEvents
+                .Include(oe => oe.User)
+                .Where(oe => oe.EventId == eventId)
+                .Select(oe => oe.User)
+                .AsQueryable();
         }
     }
 }

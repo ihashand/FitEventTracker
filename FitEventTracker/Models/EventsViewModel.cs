@@ -8,6 +8,7 @@ namespace FitEventTracker.Models
         public EventsViewModel()
         {
             UserEvents = new List<UserEvent>();
+            OwnerEvents = new List<OwnerEvent>();
         }
 
         public Guid Id { get; set; }
@@ -21,5 +22,6 @@ namespace FitEventTracker.Models
         public virtual ICollection<UserEvent> UserEvents { get; set; }
 
         // Event owner's
+        public virtual ICollection<OwnerEvent> OwnerEvents { get; set; }
     }
 }

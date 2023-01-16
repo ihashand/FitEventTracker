@@ -14,6 +14,7 @@ public class FitEventTrackerUser : IdentityUser
     public FitEventTrackerUser()
     {
         UserEvents = new List<UserEvent>();
+        OwnerEvents = new List<OwnerEvent>();
     }
 
     [PersonalData]
@@ -28,5 +29,6 @@ public class FitEventTrackerUser : IdentityUser
     public virtual ICollection<UserEvent> UserEvents { get; set; }
 
     // Owned event's
+    public virtual ICollection<OwnerEvent> OwnerEvents { get; set; }
 
 }
