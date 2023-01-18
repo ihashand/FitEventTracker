@@ -37,7 +37,7 @@ namespace FitEventTracker.Controllers
             return View(user);
         }
 
-
+      
         public async Task<IActionResult> AddUserToEvent(string userEmail, Guid eventid)
         {
             // Check if not null
@@ -54,13 +54,13 @@ namespace FitEventTracker.Controllers
 
             // User is already in event or it's an owner
             if (_usersService.IsUserInEvent(user.Id, eventid) || _usersService.IsUserAnOwnerOfEvent(user.Id, eventid))
-                return RedirectToAction("Edit", "EventsViewModels", new { id = eventid });
+                return RedirectToAction("Details", "EventsViewModels", new { id = eventid });
 
             // Add user to event via database
             _context.UserEvents.Add(new Models.UserEvent { UserId = user.Id, EventId = eventid });
             await _context.SaveChangesAsync();
 
-            return RedirectToAction("Edit", "EventsViewModels", new { id = eventid });
+            return RedirectToAction("Details", "EventsViewModels", new { id = eventid });
         }
 
 

@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace FitEventTracker.Migrations
 {
     [DbContext(typeof(FitEventTrackerDbContext))]
-    [Migration("20230109190045_Initial")]
-    partial class Initial
+    [Migration("20230118090036_initial")]
+    partial class initial
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
@@ -124,6 +124,21 @@ namespace FitEventTracker.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("EventsViewModel");
+                });
+
+            modelBuilder.Entity("FitEventTracker.Models.OwnerEvent", b =>
+                {
+                    b.Property<string>("OwnerId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<Guid>("EventId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("OwnerId", "EventId");
+
+                    b.HasIndex("EventId");
+
+                    b.ToTable("OwnerEvents");
                 });
 
             modelBuilder.Entity("FitEventTracker.Models.UserEvent", b =>
@@ -278,6 +293,25 @@ namespace FitEventTracker.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("FitEventTracker.Models.OwnerEvent", b =>
+                {
+                    b.HasOne("FitEventTracker.Models.EventsViewModel", "Event")
+                        .WithMany("OwnerEvents")
+                        .HasForeignKey("EventId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("FitEventTracker.Areas.Identity.Data.FitEventTrackerUser", "Owner")
+                        .WithMany("OwnerEvents")
+                        .HasForeignKey("OwnerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Event");
+
+                    b.Navigation("Owner");
+                });
+
             modelBuilder.Entity("FitEventTracker.Models.UserEvent", b =>
                 {
                     b.HasOne("FitEventTracker.Models.EventsViewModel", "Event")
@@ -350,11 +384,15 @@ namespace FitEventTracker.Migrations
 
             modelBuilder.Entity("FitEventTracker.Areas.Identity.Data.FitEventTrackerUser", b =>
                 {
+                    b.Navigation("OwnerEvents");
+
                     b.Navigation("UserEvents");
                 });
 
             modelBuilder.Entity("FitEventTracker.Models.EventsViewModel", b =>
                 {
+                    b.Navigation("OwnerEvents");
+
                     b.Navigation("UserEvents");
                 });
 #pragma warning restore 612, 618

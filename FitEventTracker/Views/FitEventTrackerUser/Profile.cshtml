@@ -1,16 +1,17 @@
 ﻿@using FitEventTracker.Areas.Identity.Data
-@using PagedList.Mvc
-
 @model FitEventTrackerUser
 
 <!-- Owners list -->
-<h2>Owned Events</h2>
+<h2>
+    Events created by user @Html.DisplayFor(model => model.FirstName) 
+</h2>
+
 <table class="table">
     <tr>
         <th>
             Name
         </th>
-        <th>
+        <th style="float:right">
             Actions
         </th>
     </tr>
@@ -21,20 +22,20 @@
         <td> @evnt.Name </td>              
 
         <td>
-            <a asp-controller="EventsViewModels" asp-action="Details" asp-route-id="@evnt.Id"> Show Details </a>
+                <a asp-controller="EventsViewModels" asp-action="Details" asp-route-id="@evnt.Id" style="float: right"> Show details </a>
         </td>
     </tr>
 }
 
 </table>
-</br>
+
 @{
     var ownedEvents = ViewData["OwnedEvents"] as PaginatedList<EventsViewModel>;
     var owned_prevDisabled = !ownedEvents.PreviousPage ? "disabled" : "";
     var owned_nextDisabled = !ownedEvents.NextPage ? "disabled" : "";
 }
 
-<div style="margin-left: 20px">
+<div>
 <a asp-action="Edit"
        asp-route-ownerPageNumber="@(ownedEvents.PageIndex - 1)"
        class="btn btn-default @owned_prevDisabled">
@@ -47,40 +48,38 @@
     </a>
 </div>
 
-<br />
-
 <!-- Participed events list -->
-<h2>Participed Events</h2>
+<h2>Participed events</h2>
 <table class="table">
     <tr>
         <th>
             Name
         </th>
-        <th>
+        <th style="float:right">
             Actions
         </th>
     </tr>
 
-@foreach (var evnt in @ViewData["ParticipedEvents"] as PaginatedList<EventsViewModel>) 
-{
-    <tr>
-        <td> @evnt.Name </td>              
+    @foreach (var evnt in @ViewData["ParticipedEvents"] as PaginatedList<EventsViewModel>) 
+    {
+        <tr>
+            <td> @evnt.Name </td>              
 
-        <td>
-            <a asp-controller="EventsViewModels" asp-action="Details" asp-route-id="@evnt.Id"> Show Details </a>
-        </td>
-    </tr>
-}
+            <td>
+                <a asp-controller="EventsViewModels" asp-action="Details" asp-route-id="@evnt.Id" style="float: right"> Show details </a>
+            </td>
+        </tr>
+    }
 
 </table>
-</br>
+
 @{
     var participedList = ViewData["ParticipedEvents"] as PaginatedList<EventsViewModel>;
     var participed_prevDisabled = !participedList.PreviousPage ? "disabled" : "";
     var participed_nextDisabled = !participedList.NextPage ? "disabled" : "";
 }
 
-<div style="margin-left: 20px">
+<div>
 <a asp-action="Edit"
        asp-route-userPageNumber="@(participedList.PageIndex - 1)"
        class="btn btn-default @participed_prevDisabled">

@@ -1,5 +1,8 @@
 ﻿@using FitEventTracker.Areas.Identity.Data
+@using Microsoft.AspNetCore.Identity
 @using PagedList.Mvc
+@inject UserManager<FitEventTrackerUser> UserManager
+
 @model FitEventTracker.Models.EventsViewModel
 
 @{
@@ -7,163 +10,139 @@
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<h1>Event details</h1>
+<h1>Details</h1>
 
 <div>
     <hr />
     <dl class="row">
-        <dt class = "col-sm-2">
+        <dt class="col-sm-2" style="margin-top: 3px">
             @Html.DisplayNameFor(model => model.Name)
         </dt>
-        <dd class = "col-sm-10">
+        <dd class="col-sm-10" style="margin-top: 3px">
             @Html.DisplayFor(model => model.Name)
         </dd>
-        <dt class = "col-sm-2">
+        <dt class="col-sm-2" style="margin-top: 3px">
             @Html.DisplayNameFor(model => model.Description)
         </dt>
-        <dd class = "col-sm-10">
+        <dd class="col-sm-10" style="margin-top: 3px">
             @Html.DisplayFor(model => model.Description)
         </dd>
-        <dt class = "col-sm-2">
+        <dt class="col-sm-2" style="margin-top: 3px">
             @Html.DisplayNameFor(model => model.Address)
         </dt>
-        <dd class = "col-sm-10">
+        <dd class="col-sm-10" style="margin-top: 3px">
             @Html.DisplayFor(model => model.Address)
         </dd>
-        <dt class = "col-sm-2">
+        <dt class="col-sm-2" style="margin-top: 3px">
             @Html.DisplayNameFor(model => model.Date)
         </dt>
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.Date)
         </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.IsPaid)
+        <dt class="col-sm-2" style="margin-top: 3px">
+            Is paid
         </dt>
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.IsPaid)
+        </dd> 
+        
+        <dt class="col-sm-2" style="margin-top: 10px">
+            Owner
+        </dt>
+       
+        <dd class="col-sm-10">
+            <table class="table">
+                @foreach (var user in @ViewData["OwnersList"] as PaginatedList<FitEventTrackerUser>) 
+                {
+                    <tr>
+                        <td> @user.FirstName </td>        
+
+                        <td> @user.LastName </td>        
+
+                        <td> @user.Email </td>        
+
+                        <td>
+                            <a asp-controller="FitEventTrackerUser" asp-action="Profile" asp-route-userid="@user.Id" style="float: right"> Show profile </a>
+                        </td>
+                    </tr>
+                }
+            </table>
         </dd>
-        <dd class = "col-sm-10">
-            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d40363.64155073486!2d19.071588900000002!3d50.780623049999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4710b7f18b50c337%3A0x85eeed8a63a09f07!2sLa%20Playa%20Cz%C4%99stochowa!5e0!3m2!1spl!2spl!4v1672780761685!5m2!1spl!2spl" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-        </dd>
+
     </dl>
 </div>
 
-
-<!-- Owners list -->
-<h2>Owners of event</h2>
-<table class="table">
-    <tr>
-        <th>
-            First Name
-        </th>
-        <th>
-            Last Name
-        </th>
-        <th>
-            Email
-        </th>
-        <th>
-            Actions
-        </th>
-    </tr>
-
-@foreach (var user in @ViewData["OwnersList"] as PaginatedList<FitEventTrackerUser>) 
-{
-    <tr>
-        <td> @user.FirstName </td>        
-
-        <td> @user.LastName </td>        
-
-        <td> @user.Email </td>        
-
-        <td>
-            <a asp-controller="FitEventTrackerUser" asp-action="Profile" asp-route-userid="@user.Id"> ShowProfile </a>
-        </td>
-    </tr>
-}
-
-</table>
-</br>
-@{
-    var ownersList = ViewData["OwnersList"] as PaginatedList<FitEventTrackerUser>;
-    var owners_prevDisabled = !ownersList.PreviousPage ? "disabled" : "";
-    var owners_nextDisabled = !ownersList.NextPage ? "disabled" : "";
-}
-
-<div style="margin-left: 20px">
-<a asp-action="Edit"
-       asp-route-ownerPageNumber="@(ownersList.PageIndex - 1)"
-       class="btn btn-default @owners_prevDisabled">
-        Previus
-    </a>
-    <a asp-action="Edit"
-       asp-route-ownerPageNumber="@(ownersList.PageIndex + 1)"
-       class="btn btn-default @owners_nextDisabled">
-        Next
-    </a>
-</div>
-
-<br />
-
 <!--  Users List  -->
-<h2>Users List</h2>
+<div style="margin-bottom: 60px">
 
-<table class="table">
-    <tr>
-        <th>
-            First Name
-        </th>
-        <th>
-            Last Name
-        </th>
-        <th>
-            Email
-        </th>
-        <th>
-            Actions
-        </th>
-    </tr>
+    <h4>Users</h4>
 
-@foreach (var user in @ViewData["UsersList"] as PaginatedList<FitEventTrackerUser>) 
-{
-    <tr>
-        <td> @user.FirstName </td>        
+    <table class="table">
+        <tr>
+            <th>
+                First Name
+            </th>
+            <th>
+                Last Name
+            </th>
+            <th>
+                Email
+            </th>
+            <th>
+                Actions
+            </th>
+        </tr>
 
-        <td> @user.LastName </td>        
+        @foreach (var user in @ViewData["UsersList"] as PaginatedList<FitEventTrackerUser>)
+        {
+            <tr>
+                <td> @user.FirstName </td>
 
-        <td> @user.Email </td>        
+                <td> @user.LastName </td>
 
-        <td>
-            <a asp-controller="FitEventTrackerUser" asp-action="Profile" asp-route-userid="@user.Id"> ShowProfile </a>
-        </td>
-    </tr>
-}
+                <td> @user.Email </td>
 
-</table>
-<br />
+                <td>
+                    <a asp-controller="FitEventTrackerUser" asp-action="Profile" asp-route-userid="@user.Id" style="float: right"> Show profile </a>
+                </td>
+            </tr>
+        }
 
-@{
-    var usersList = ViewData["UsersList"] as PaginatedList<FitEventTrackerUser>;
-    var users_prevDisabled = !usersList.PreviousPage ? "disabled" : "";
-    var users_nextDisabled = !usersList.NextPage ? "disabled" : "";
-}
+    </table>
 
-<div style="margin-left: 20px">
-<a asp-action="Edit"
-       asp-route-userPageNumber="@(usersList.PageIndex - 1)"
-       class="btn btn-default @users_prevDisabled">
-        Previus
-    </a>
-    <a asp-action="Edit"
-       asp-route-userPageNumber="@(usersList.PageIndex + 1)"
-       class="btn btn-default @users_nextDisabled">
-        Next
-    </a>
+    @{
+        var usersList = ViewData["UsersList"] as PaginatedList<FitEventTrackerUser>;
+        var users_prevDisabled = !usersList.PreviousPage ? "disabled" : "";
+        var users_nextDisabled = !usersList.NextPage ? "disabled" : "";
+    }
+
+    <div>
+        <a asp-action="Edit"
+           asp-route-userPageNumber="@(usersList.PageIndex - 1)"
+           class="btn btn-default @users_prevDisabled">
+            Previus
+        </a>
+        <a asp-action="Edit"
+           asp-route-userPageNumber="@(usersList.PageIndex + 1)"
+           class="btn btn-default @users_nextDisabled" style="margin-left: 10px">
+            Next
+        </a>
+    </div>
+
+    <div style="margin-top: 15px">
+        <!--  Join event  -->
+        @using (Html.BeginForm("AddUserToEvent", "FitEventTrackerUser", FormMethod.Post, new { userEmail = @UserManager.GetUserName(User), eventid = @Model.Id }))
+        {
+            <input type="hidden" id="eventid" name="eventid" value="@Model.Id">
+            <input type="hidden" id="userEmail" name="userEmail" value="@UserManager.GetUserName(User)">
+            <input type="submit" value="Join event" class="btn btn-default" />
+        }
+    </div>
 </div>
 
-<br /><br />
+<div style="margin-top: 20px">
+        <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-primary">Edit</a> |
+        <a asp-action="Index" class="btn btn-primary">Back to List</a>
+    </div>
 
-<div>
-    <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-primary">Edit</a> |
-    <a asp-action="Index" class="btn btn-primary">Back to List</a>
-</div>
+

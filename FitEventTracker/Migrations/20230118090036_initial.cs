@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 namespace FitEventTracker.Migrations
 {
-    public partial class Initial : Migration
+    public partial class initial : Migration
     {
         protected override void Up(MigrationBuilder migrationBuilder)
         {
@@ -173,6 +173,30 @@ namespace FitEventTracker.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "OwnerEvents",
+                columns: table => new
+                {
+                    OwnerId = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                    EventId = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_OwnerEvents", x => new { x.OwnerId, x.EventId });
+                    table.ForeignKey(
+                        name: "FK_OwnerEvents_AspNetUsers_OwnerId",
+                        column: x => x.OwnerId,
+                        principalTable: "AspNetUsers",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_OwnerEvents_EventsViewModel_EventId",
+                        column: x => x.EventId,
+                        principalTable: "EventsViewModel",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "UserEvents",
                 columns: table => new
                 {
@@ -236,6 +260,11 @@ namespace FitEventTracker.Migrations
                 filter: "[NormalizedUserName] IS NOT NULL");
 
             migrationBuilder.CreateIndex(
+                name: "IX_OwnerEvents_EventId",
+                table: "OwnerEvents",
+                column: "EventId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_UserEvents_EventId",
                 table: "UserEvents",
                 column: "EventId");
@@ -257,6 +286,9 @@ namespace FitEventTracker.Migrations
 
             migrationBuilder.DropTable(
                 name: "AspNetUserTokens");
+
+            migrationBuilder.DropTable(
+                name: "OwnerEvents");
 
             migrationBuilder.DropTable(
                 name: "UserEvents");
