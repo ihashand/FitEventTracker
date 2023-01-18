@@ -8,84 +8,108 @@
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<!--  Binded model data  -->
-<h2>Edit event</h2>
-<hr />
-<div class="row">
-    <form asp-action="Edit">
-        <div class="col-md-4">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <input type="hidden" asp-for="Id"/>
-            <div class="form-group">
-                <label asp-for="Name" class="control-label"></label>
-                <input asp-for="Name" class="form-control"/>
-                <span asp-validation-for="Name" class="text-danger"></span>
+<div class="card mt-5 border-5 pt-2 active pb-0 px-3" style="background-color: #84a98c">
+    <div class="card-body ">
+        <div class="row">
+            <form asp-action="Edit">
+            <div class="col-14">
+                <div class="float-child" style="width: 100%; ; float: left; padding: 20px;">
+                    <div class="row">
+
+                        <div class="float-child" style="width: 40%; ; float: left; padding: 20px;">
+                            <div class="leftSide">
+                                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                                <input type="hidden" asp-for="Id"/>
+                                <div class="form-group">
+                                    <label asp-for="Name" class="control-label"></label>
+                                    <input asp-for="Name" class="form-control"/>
+                                    <span asp-validation-for="Name" class="text-danger"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label asp-for="Description" class="control-label"></label>
+                                    <input asp-for="Description" class="form-control"/>
+                                    <span asp-validation-for="Description" class="text-danger"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label asp-for="Address" class="control-label"></label>
+                                    <input asp-for="Address" class="form-control"/>
+                                    <span asp-validation-for="Address" class="text-danger"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label asp-for="Date" class="control-label"></label>
+                                    <input asp-for="Date" class="form-control"/>
+                                    <span asp-validation-for="Date" class="text-danger"></span>
+                                </div>
+                                <div class="form-group form-check">
+                                    <label class="form-check-label">
+                                        <input class="form-check-input" style="" asp-for="IsPaid"/> Is paid
+                                    </label>
+                                </div>
+                                <div class="float-container">
+
+                                    <div class="float-child">
+                                        <div class="green">
+                                                <div class="form-group" style="width: 17%; ; float: left;">
+                                                <input type="submit" value="Save" class="btn btn-primary" style="background-color: #52796f; color: black"/>
+                                            </div>
+                                        </div>
+                                    </div>
+  
+                                    <div class="float-child">
+                                        <div class="blue">
+                                                <div class="form-group" style="width: 50%; ; float: left;">
+                                                <a asp-action="Index" class="btn btn-primary" style="background-color: #52796f; color: black;">Back</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="float-child" style="width: 60%; ; float: left; padding: 44px;">
+                            <div class="rightSide">
+                                <form asp-action="Edit">
+                                    <table class="table">
+                                        <tr>
+                                            <th>
+                                                First Name
+                                            </th>
+                                            <th>
+                                                Last Name
+                                            </th>
+                                            <th>
+                                                Email
+                                            </th>
+                                            <th>
+                                                Actions
+                                            </th>
+                                        </tr>
+                                        @foreach (var user in @ViewData["UsersList"] as PaginatedList<FitEventTrackerUser>)
+                                        {
+                                            <tr>
+                                                <td> @user.FirstName </td>
+
+                                                <td> @user.LastName </td>
+
+                                                <td> @user.Email </td>
+
+                                                <td>
+                                                    <a asp-controller="FitEventTrackerUser" asp-action="Profile" asp-route-userid="@user.Id"> Show profile </a> |
+                                                    <a asp-controller="FitEventTrackerUser" asp-action="RemoveUserFromEvent" asp-route-userid="@user.Id" asp-route-eventid="@Model.Id"> Remove </a>
+                                                </td>
+                                            </tr>
+                                        }
+                                    </table>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="form-group">
-                <label asp-for="Description" class="control-label"></label>
-                <input asp-for="Description" class="form-control"/>
-                <span asp-validation-for="Description" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Address" class="control-label"></label>
-                <input asp-for="Address" class="form-control"/>
-                <span asp-validation-for="Address" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Date" class="control-label"></label>
-                <input asp-for="Date" class="form-control"/>
-                <span asp-validation-for="Date" class="text-danger"></span>
-            </div>
-            <div class="form-group form-check">
-                <label class="form-check-label" style="margin-left: 10px">
-                    <input class="form-check-input" asp-for="IsPaid"/> Is paid
-                </label>
-            </div>
+            </form>
         </div>
-
-        <!--  Users List  -->
-        <div class="col-md-10">
-        <table class="table">
-            <tr>
-                <th>
-                    First Name
-                </th>
-                <th>
-                    Last Name
-                </th>
-                <th>
-                    Email
-                </th>
-                <th>
-                    Actions
-                </th>
-            </tr>
-
-            @foreach (var user in @ViewData["UsersList"] as PaginatedList<FitEventTrackerUser>)
-            {
-                <tr>
-                    <td> @user.FirstName </td>
-
-                    <td> @user.LastName </td>
-
-                    <td> @user.Email </td>
-
-                    <td>
-                        <a asp-controller="FitEventTrackerUser" asp-action="Profile" asp-route-userid="@user.Id"> Show profile </a> |
-                        <a asp-controller="FitEventTrackerUser" asp-action="RemoveUserFromEvent" asp-route-userid="@user.Id" asp-route-eventid="@Model.Id"> Remove </a>
-                    </td>
-                </tr>
-            }
-
-        </table>
-           
-        <div class="form-group">
-            <input type="submit" value="Save" class="btn btn-primary"/>
-        </div>
-        </div>
-    </form>
+    </div>
 </div>
-
 
 @{
     var usersList = ViewData["UsersList"] as PaginatedList<FitEventTrackerUser>;

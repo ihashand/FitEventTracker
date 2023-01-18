@@ -8,7 +8,7 @@
 <div>
     <div style="margin-left: 20px; margin-top: 15px">
         <p>
-            <button type="button" class="btn btn-light"> <a asp-action="Create">Create New Event</a></button>
+            <button type="button" class="btn" style="background-color: #52796f"> <a asp-action="Create" style="color: black">New event</a></button>
         </p>
     </div>
     <table class="table">
@@ -16,59 +16,51 @@
         {
             <div class="wrapper">
                 <div class="container">
-                    <div class="card mt-5 border-5 pt-2 active pb-0 px-3">
+                    <div class="card mt-5 border-5 pt-2 active pb-0 px-3" style="background-color: #84a98c ">
                         <div class="card-body ">
                             <div class="row">
                                 <div class="col-12 ">
-                                    <h4 class="card-title ">
-                                        <b>
-                                            @Html.DisplayFor(modelItem => item.Name)
-                                        </b>
-                                    </h4>
-                                </div>
-                                <div class="col">
-                                    <h6 class="card-subtitle mb-2 text-muted">
-                                        <p class="card-text text-muted small ">
-                                            <img src="https://img.icons8.com/metro/26/000000/star.png" class="mr-1 " width="19"
-                                                 height="19" id="star"> <span class="vl mr-2 ml-0"></span>
 
-                                            @Html.DisplayFor(modelItem => item.Date)
-                                        </p>
-                                    </h6>
+                                    <div class="float-child" style="width: 50%; ; float: left; padding: 20px;">
+                                        <div class="leftSide">
+                                            <h4 class="card-title ">
+                                                <b>
+                                                    @Html.DisplayFor(modelItem => item.Name)
+                                                </b>
+                                            </h4>
+                                        </div>
+                                    </div>
+
+                                    <div class="float-child" style="width: 50%; ; float: left; padding: 20px;">
+                                        <div class="rightSide">
+                                            <h4 class="card-title " style="float: right">
+                                                <b>
+                                                    @Html.DisplayFor(modelItem => item.Date)
+                                                </b>
+                                            </h4>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="card-footer bg-white px-0 ">
+                        <div class="card-footer px-0">
                             <div class="row">
-                                <div class=" col-md-auto ">
+                                <div class=" col-md-auto" style="margin-left: 31px;">
                                     <a>
                                         <small>
-                                            <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                                            <a asp-action="Edit" asp-route-id="@item.Id" style="color: black">Edit</a> |
                                         </small>
                                     </a>
                                     <a>
                                         <small>
-                                            <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>  |
+                                            <a asp-action="Delete" asp-route-id="@item.Id" style="color: black">Delete</a>  |
                                         </small>
                                     </a>
                                     <a>
                                         <small>
-                                            <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                                            <a asp-action="Details" asp-route-id="@item.Id" style="color: black">Details</a>
                                         </small>
                                     </a>
-                                    <span class="vl ml-3"></span>
-                                </div>
-                                <div class="col-md-auto ">
-                                    <ul class="list-inline">
-                                        <li class="list-inline-item">
-                                            <img src="https://res.cloudinary.com/dxfq3iotg/image/upload/v1573035860/Pra/Hadie-profile-pic-circle-1.png"
-                                             alt="DP" class="  rounded-circle img-fluid " width="35" height="35">
-                                        </li>
-                                        <li class="list-inline-item">
-                                            <img src="https://img.icons8.com/ios/50/000000/plus.png"
-                                             width="30" height="30 " class="more">
-                                        </li>
-                                    </ul>
                                 </div>
                             </div>
                         </div>
@@ -76,20 +68,21 @@
                 </div>
             </div>
         }
+
     </table>
     @{
         var prevDisabled = !Model.PreviousPage ? "disabled" : "";
         var nextDisabled = !Model.NextPage ? "disabled" : "";
     }
-    <div style="margin-left: 20px">
+    <div style="margin-left: 20px " >
     <a asp-action="Index"
-           asp-route-pageNumber="@(Model.PageIndex - 1)"
-           class="btn btn-default @prevDisabled">
+           asp-route-pageNumber="@(Model.PageIndex - 1)" 
+           class="btn btn-default @prevDisabled" style="background-color: #52796f">
             Previus
         </a>
         <a asp-action="Index"
            asp-route-pageNumber="@(Model.PageIndex + 1)"
-           class="btn btn-default @nextDisabled">
+           class="btn btn-default @nextDisabled" style="background-color: #52796f">
             Next
         </a>
     </div>
