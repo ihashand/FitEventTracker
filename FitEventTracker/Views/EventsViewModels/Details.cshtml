@@ -164,12 +164,14 @@
                         }
 
                         <div>
-                            <a asp-action="Edit"
+                            <a asp-action="Details"
+                               asp-route-id="@Model.Id"
                                asp-route-userPageNumber="@(usersList.PageIndex - 1)"
                                class="btn btn-default @users_prevDisabled" style="background-color: #52796f; color: black;">
                                 Previus
                             </a>
-                            <a asp-action="Edit"
+                            <a asp-action="Details"
+                               asp-route-id="@Model.Id"
                                asp-route-userPageNumber="@(usersList.PageIndex + 1)"
                                class="btn btn-default @users_nextDisabled" style="margin-left: 10px; background-color: #52796f; color: black;">
                                 Next
