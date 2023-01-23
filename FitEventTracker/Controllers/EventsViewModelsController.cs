@@ -51,6 +51,20 @@ namespace FitEventTracker.Controllers
                 return NotFound();
             }
 
+            var currentUser = await _usersService.GetCurrentUserAsync();
+            var currentUserId = currentUser.Id;
+
+
+            // Check for ownership
+            var isOwner = _usersService.IsUserAnOwnerOfEvent(currentUserId, id ?? default);
+            ViewData["IsOwner"] = isOwner;
+
+            // Check if event is joinable
+            var isJoinable = !_usersService.IsUserInEvent(currentUserId, id ?? default);
+            if (isOwner)
+                isJoinable = false;
+            ViewData["IsJoinable"] = isJoinable;
+
             // Get owners
             var owners = await _eventsService.GetEventOwners(eventsViewModel.Id);
             var ownersQueryable = owners.AsQueryable();

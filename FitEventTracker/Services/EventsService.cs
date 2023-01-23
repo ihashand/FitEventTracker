@@ -16,10 +16,12 @@ namespace FitEventTracker.Services
     public class EventsService : IEventsService
     {
         private readonly FitEventTrackerDbContext _context;
+        private readonly IHttpContextAccessor _httpContextAccessor;
 
-        public EventsService(FitEventTrackerDbContext context)
+        public EventsService(FitEventTrackerDbContext context, IHttpContextAccessor httpContextAccessor)
         {
             _context = context;
+            _httpContextAccessor = httpContextAccessor;
         }
 
         public async Task<IQueryable<EventsViewModel>> GetAllEventsAsync()

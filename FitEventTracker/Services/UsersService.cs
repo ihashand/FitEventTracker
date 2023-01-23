@@ -22,9 +22,7 @@ namespace FitEventTracker.Services
 
     public class UsersService : IUsersService
     {
-        // Db context (for database access)
         private readonly FitEventTrackerDbContext _context;
-        // Http data (data like logged user etc.)
         private readonly IHttpContextAccessor _httpContextAccessor;
 
         public UsersService(FitEventTrackerDbContext context, IHttpContextAccessor httpContextAccessor)

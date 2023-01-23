@@ -102,6 +102,25 @@
                                     </table>
                                 </form>
                             </div>
+                            <div>
+                             @{
+                                var usersList = ViewData["UsersList"] as PaginatedList<FitEventTrackerUser>;
+                                var users_prevDisabled = !usersList.PreviousPage ? "disabled" : "";
+                                var users_nextDisabled = !usersList.NextPage ? "disabled" : "";
+                            }
+                            <a asp-action="Edit"
+                               asp-route-id="@Model.Id"
+                               asp-route-userPageNumber="@(usersList.PageIndex - 1)"
+                               class="btn btn-default @users_prevDisabled" style="background-color: #52796f; color: black;">
+                                Previus
+                            </a>
+                            <a asp-action="Edit"
+                               asp-route-id="@Model.Id"
+                               asp-route-userPageNumber="@(usersList.PageIndex + 1)"
+                               class="btn btn-default @users_nextDisabled" style="margin-left: 10px; background-color: #52796f; color: black;">
+                                Next
+                            </a>
+                        </div>
                         </div>
                     </div>
                 </div>
@@ -110,12 +129,6 @@
         </div>
     </div>
 </div>
-
-@{
-    var usersList = ViewData["UsersList"] as PaginatedList<FitEventTrackerUser>;
-    var users_prevDisabled = !usersList.PreviousPage ? "disabled" : "";
-    var users_nextDisabled = !usersList.NextPage ? "disabled" : "";
-}
 
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
