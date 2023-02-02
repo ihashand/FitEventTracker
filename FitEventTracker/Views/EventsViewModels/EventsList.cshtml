@@ -1,0 +1,81 @@
+﻿@using FitEventTracker.Areas.Identity.Data
+@using Microsoft.AspNetCore.Identity
+@using PagedList.Mvc
+
+<!--  Events  -->
+    @{
+        var events = ViewData["Events"] as PaginatedList<EventsViewModel>;
+        var prevDisabled = !events.PreviousPage ? "disabled" : "";
+        var nextDisabled = !events.NextPage ? "disabled" : "";
+    }
+
+    <h1 class="text-center"> Events </h1>
+    @if(events.Count == 0)
+    {
+        <p>There is no possible events for you, please come back later</p>
+    }
+    else
+    {
+    <table class="table">
+        @foreach (var item in @ViewData["Events"] as PaginatedList<EventsViewModel>)
+        {
+            <div class="wrapper">
+                <div class="container">
+                    <div class="card mt-5 border-5 pt-2 active pb-0 px-3" style="background-color: #84a98c ">
+                        <div class="card-body ">
+                            <div class="row">
+                                <div class="col-12 ">
+
+                                    <div class="float-child" style="width: 50%; ; float: left; padding: 20px;">
+                                        <div class="leftSide">
+                                            <h4 class="card-title ">
+                                                <b>
+                                                    @item.Name
+                                                </b>
+                                            </h4>
+                                        </div>
+                                    </div>
+
+                                    <div class="float-child" style="width: 50%; ; float: left; padding: 20px;">
+                                        <div class="rightSide">
+                                            <h4 class="card-title " style="float: right">
+                                                <b>
+                                                    @item.Date
+                                                </b>
+                                            </h4>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer px-0">
+                            <div class="row">
+                                <div class=" col-md-auto" style="margin-left: 31px;">
+                                    <a>
+                                        <small>
+                                            <a asp-action="Details" asp-route-id="@item.Id" style="color: black">Details</a>
+                                        </small>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+
+    </table>
+
+    <div style="margin-left: 20px " >
+    <a asp-action="Index"
+           asp-route-pageNumber="@(events.PageIndex - 1)" 
+           class="btn btn-default @prevDisabled" style="background-color: #52796f">
+            Previus
+        </a>
+        <a asp-action="Index"
+           asp-route-pageNumber="@(events.PageIndex + 1)"
+           class="btn btn-default @nextDisabled" style="background-color: #52796f">
+            Next
+        </a>
+    </div>
+    }

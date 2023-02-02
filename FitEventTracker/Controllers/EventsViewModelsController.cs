@@ -27,12 +27,26 @@ namespace FitEventTracker.Controllers
 
 
         // GET: EventsViewModels 
-        public async Task<IActionResult> Index(int pageNumber = 1)
+        public async Task<IActionResult> Index(int ownedpageNumber = 1, int participedpageNumber = 1, int randompageNumber = 1)
         {
-            var test = _context.EventsViewModel.AsQueryable();
+            var currentUser = await _usersService.GetCurrentUserAsync();
+            var currentUserId = currentUser.Id;
 
+            var ownedEvents = await _usersService.GetCurrentUserOwnedEventsAsync();
+            var participedEvents = await _usersService.GetUserEventsAsync(currentUserId);
+            var randomEvents = await _usersService.GetAllPossibleEventsForUser(currentUserId);
 
-            return View(await PaginatedList<EventsViewModel>.CreateAsync(test, pageNumber, 3 ));
+            if(randomEvents.Count() > 3)
+            {
+                randomEvents = randomEvents.Take(6);
+            }
+
+            ViewData["CurrentUserId"] = currentUserId;
+            ViewData["OwnedEvents"] = await PaginatedList<EventsViewModel>.CreateAsync(ownedEvents, ownedpageNumber, 3);
+            ViewData["ParticipedEvents"] = await PaginatedList<EventsViewModel>.CreateAsync(participedEvents, participedpageNumber, 3);
+            ViewData["RandomEvents"] = await PaginatedList<EventsViewModel>.CreateAsync(randomEvents, randompageNumber, 3);
+
+            return View();
         }
 
 
@@ -65,6 +79,12 @@ namespace FitEventTracker.Controllers
                 isJoinable = false;
             ViewData["IsJoinable"] = isJoinable;
 
+            // Check if is participant
+            var isLeaveable = _usersService.IsUserInEvent(currentUserId, id ?? default);
+            if (isOwner || isJoinable)
+                isLeaveable = false;
+            ViewData["isLeaveable"] = isLeaveable;
+
             // Get owners
             var owners = await _eventsService.GetEventOwners(eventsViewModel.Id);
             var ownersQueryable = owners.AsQueryable();
@@ -91,6 +111,9 @@ namespace FitEventTracker.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("Id,Name,Description,Address,Date,IsPaid")] EventsViewModel eventsViewModel)
         {
+            if(eventsViewModel.Date < DateTime.Now)
+                return View(eventsViewModel);
+
             if (ModelState.IsValid)
             {
                 // Setup id to eventmodel
@@ -227,6 +250,14 @@ namespace FitEventTracker.Controllers
 
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
+        }
+
+        public async Task<IActionResult> EventsList(string userid, int pagenumber = 1)
+        {
+            var Events = await _usersService.GetAllPossibleEventsForUser(userid);
+            ViewData["Events"] = await PaginatedList<EventsViewModel>.CreateAsync(Events, pagenumber, 9);
+
+            return View();
         }
 
         private bool EventsViewModelExists(Guid id)

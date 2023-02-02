@@ -1,18 +1,37 @@
-﻿@model PaginatedList<FitEventTracker.Models.EventsViewModel>
+﻿@using FitEventTracker.Areas.Identity.Data
+@using Microsoft.AspNetCore.Identity
+@using PagedList.Mvc
 
 @{
     ViewData["Title"] = "Index";
     Layout = "~/Views/Shared/_Layout.cshtml";
+    var CurrentUserId = ViewData["CurrentUserId"] as string;
 }
 
 <div>
     <div style="margin-left: 20px; margin-top: 15px">
         <p>
+            <button type="button" class="btn" style="background-color: #52796f"> <a asp-action="EventsList" asp-route-userid="@CurrentUserId" style="color: black">All Events</a></button>
             <button type="button" class="btn" style="background-color: #52796f"> <a asp-action="Create" style="color: black">New event</a></button>
         </p>
     </div>
+
+    <!--  Owned events  -->
+    @{
+        var ownedEvents = ViewData["OwnedEvents"] as PaginatedList<EventsViewModel>;
+        var ownedprevDisabled = !ownedEvents.PreviousPage ? "disabled" : "";
+        var ownednextDisabled = !ownedEvents.NextPage ? "disabled" : "";
+    }
+
+    <h1 class="text-center"> Owned Events </h1>
+    @if(ownedEvents.Count == 0)
+    {
+        <p>You are not owning any event. Maybe it's a good time to create one?</p>
+    }
+    else
+    {
     <table class="table">
-        @foreach (var item in Model)
+        @foreach (var item in @ViewData["OwnedEvents"] as PaginatedList<EventsViewModel>)
         {
             <div class="wrapper">
                 <div class="container">
@@ -25,7 +44,7 @@
                                         <div class="leftSide">
                                             <h4 class="card-title ">
                                                 <b>
-                                                    @Html.DisplayFor(modelItem => item.Name)
+                                                    @item.Name
                                                 </b>
                                             </h4>
                                         </div>
@@ -35,7 +54,7 @@
                                         <div class="rightSide">
                                             <h4 class="card-title " style="float: right">
                                                 <b>
-                                                    @Html.DisplayFor(modelItem => item.Date)
+                                                    @item.Date
                                                 </b>
                                             </h4>
                                         </div>
@@ -70,21 +89,173 @@
         }
 
     </table>
-    @{
-        var prevDisabled = !Model.PreviousPage ? "disabled" : "";
-        var nextDisabled = !Model.NextPage ? "disabled" : "";
-    }
+
     <div style="margin-left: 20px " >
     <a asp-action="Index"
-           asp-route-pageNumber="@(Model.PageIndex - 1)" 
-           class="btn btn-default @prevDisabled" style="background-color: #52796f">
+           asp-route-ownedpageNumber="@(ownedEvents.PageIndex - 1)" 
+           class="btn btn-default @ownedprevDisabled" style="background-color: #52796f">
             Previus
         </a>
         <a asp-action="Index"
-           asp-route-pageNumber="@(Model.PageIndex + 1)"
-           class="btn btn-default @nextDisabled" style="background-color: #52796f">
+           asp-route-ownedpageNumber="@(ownedEvents.PageIndex + 1)"
+           class="btn btn-default @ownednextDisabled" style="background-color: #52796f">
             Next
         </a>
     </div>
+    }
+
+    <!--  Participed events  -->
+    @{
+        var participedEvents = ViewData["ParticipedEvents"] as PaginatedList<EventsViewModel>;
+        var participedprevDisabled = !ownedEvents.PreviousPage ? "disabled" : "";
+        var participednextDisabled = !ownedEvents.NextPage ? "disabled" : "";
+    }
+
+    <h1 class="text-center"> Participed Events </h1>
+    @if(participedEvents.Count == 0)
+    {
+        <p>You are not participing to any event. Feel free to join us!</p>
+    }
+    else
+    {
+    <table class="table">
+        @foreach (var item in @ViewData["ParticipedEvents"] as PaginatedList<EventsViewModel>)
+        {
+            <div class="wrapper">
+                <div class="container">
+                    <div class="card mt-5 border-5 pt-2 active pb-0 px-3" style="background-color: #84a98c ">
+                        <div class="card-body ">
+                            <div class="row">
+                                <div class="col-12 ">
+
+                                    <div class="float-child" style="width: 50%; ; float: left; padding: 20px;">
+                                        <div class="leftSide">
+                                            <h4 class="card-title ">
+                                                <b>
+                                                    @item.Name
+                                                </b>
+                                            </h4>
+                                        </div>
+                                    </div>
+
+                                    <div class="float-child" style="width: 50%; ; float: left; padding: 20px;">
+                                        <div class="rightSide">
+                                            <h4 class="card-title " style="float: right">
+                                                <b>
+                                                    @item.Date
+                                                </b>
+                                            </h4>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer px-0">
+                            <div class="row">
+                                <div class=" col-md-auto" style="margin-left: 31px;">
+                                    <a>
+                                        <small>
+                                            <a asp-action="Details" asp-route-id="@item.Id" style="color: black">Details</a>
+                                        </small>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+
+    </table>
+
+    <div style="margin-left: 20px " >
+    <a asp-action="Index"
+           asp-route-participedpageNumber="@(participedEvents.PageIndex - 1)" 
+           class="btn btn-default @participedprevDisabled" style="background-color: #52796f">
+            Previus
+        </a>
+        <a asp-action="Index"
+           asp-route-participedpageNumber="@(participedEvents.PageIndex + 1)"
+           class="btn btn-default @participednextDisabled" style="background-color: #52796f">
+            Next
+        </a>
+    </div>
+    }
+        <!--  Random events  -->
+    @{
+        var randomEvents = ViewData["RandomEvents"] as PaginatedList<EventsViewModel>;
+        var randomprevDisabled = !randomEvents.PreviousPage ? "disabled" : "";
+        var randomnextDisabled = !randomEvents.NextPage ? "disabled" : "";
+    }
+    <h1 class="text-center"> Random Events </h1>
+    @if(randomEvents.Count == 0)
+    {
+        <p>There is no events you can join right now</p>
+    }
+    else
+    {
+    <table class="table">
+        @foreach (var item in @ViewData["RandomEvents"] as PaginatedList<EventsViewModel>)
+        {
+            <div class="wrapper">
+                <div class="container">
+                    <div class="card mt-5 border-5 pt-2 active pb-0 px-3" style="background-color: #84a98c ">
+                        <div class="card-body ">
+                            <div class="row">
+                                <div class="col-12 ">
+
+                                    <div class="float-child" style="width: 50%; ; float: left; padding: 20px;">
+                                        <div class="leftSide">
+                                            <h4 class="card-title ">
+                                                <b>
+                                                    @item.Name
+                                                </b>
+                                            </h4>
+                                        </div>
+                                    </div>
+
+                                    <div class="float-child" style="width: 50%; ; float: left; padding: 20px;">
+                                        <div class="rightSide">
+                                            <h4 class="card-title " style="float: right">
+                                                <b>
+                                                    @item.Date
+                                                </b>
+                                            </h4>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer px-0">
+                            <div class="row">
+                                <div class=" col-md-auto" style="margin-left: 31px;">
+                                    <a>
+                                        <small>
+                                            <a asp-action="Details" asp-route-id="@item.Id" style="color: black">Details</a>
+                                        </small>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+
+    </table>
+
+    <div style="margin-left: 20px " >
+    <a asp-action="Index"
+           asp-route-randompageNumber="@(randomEvents.PageIndex - 1)" 
+           class="btn btn-default @randomprevDisabled" style="background-color: #52796f">
+            Previus
+        </a>
+        <a asp-action="Index"
+           asp-route-randompageNumber="@(randomEvents.PageIndex + 1)"
+           class="btn btn-default @randomnextDisabled" style="background-color: #52796f">
+            Next
+        </a>
+    </div>
+    }
 
 </div>

@@ -154,5 +154,30 @@ namespace FitEventTracker.Controllers
         }
 
 
+        public async Task<IActionResult> LeaveEvent(string userid, Guid eventid)
+        {
+            // Check if not null
+            if (String.IsNullOrEmpty(userid))
+            {
+                _logger.LogError("Userid provided to AddUserToEvent() is null");
+                return NotFound();
+            }
+
+            if (_usersService.IsUserInEvent(userid, eventid))
+            {
+                var userEvent = _context.UserEvents.FirstOrDefault(ue =>
+                ue.UserId == userid &&
+                ue.EventId == eventid);
+
+                if (userEvent != null)
+                {
+                    _context.UserEvents.Remove(userEvent);
+                    await _context.SaveChangesAsync();
+                }
+            }
+
+            return RedirectToAction("Index", "EventsViewModels");
+        }
+
     }
 }

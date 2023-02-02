@@ -16,6 +16,7 @@ namespace FitEventTracker.Services
         public Task<IQueryable<EventsViewModel>> GetCurrentUserEventsAsync();
         public Task<IQueryable<EventsViewModel>> GetUserOwnedEvents(string userId);
         public Task<IQueryable<EventsViewModel>> GetCurrentUserOwnedEventsAsync();
+        public Task<IQueryable<EventsViewModel>> GetAllPossibleEventsForUser(string userId);
         public bool IsUserInEvent(string userid, Guid eventid);
         public bool IsUserAnOwnerOfEvent(string userid, Guid eventid);
     }
@@ -106,6 +107,15 @@ namespace FitEventTracker.Services
                 .Where(oe => oe.OwnerId == user.Id)
                 .Select(oe => oe.Event)
                 .AsQueryable();
+        }
+
+        public async Task<IQueryable<EventsViewModel>> GetAllPossibleEventsForUser(string userId)
+        {
+            var user = await GetUserByIDAsync(userId);
+            return _context.EventsViewModel
+                .Where(e => !e.OwnerEvents.Any(o => o.OwnerId == userId) && !e.UserEvents.Any(u => u.UserId == userId))
+                .AsQueryable();
+
         }
 
         public bool IsUserInEvent(string userid, Guid eventid)

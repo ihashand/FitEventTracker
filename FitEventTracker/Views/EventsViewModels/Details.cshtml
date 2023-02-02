@@ -175,6 +175,20 @@
                                                 <input type="submit" value="Join event" class="btn btn-primary" style="background-color: #52796f; color: black;" />
                                             }
                                         }
+
+                                        @{
+                                            bool isLeaveable = (bool)ViewData["isLeaveable"];
+                                        }
+
+                                        @if (isLeaveable)
+                                        {
+                                            using (Html.BeginForm("LeaveEvent", "FitEventTrackerUser", FormMethod.Post, new { userid = @UserManager.GetUserId(User), eventid = @Model.Id }))
+                                            {
+                                                <input type="hidden" id="eventid" name="eventid" value="@Model.Id">
+                                                <input type="hidden" id="userid" name="userid" value="@UserManager.GetUserId(User)">
+                                                <input type="submit" value="Leave event" class="btn btn-primary" style="background-color: #52796f; color: black;" />
+                                            }
+                                        }
                                     </div>
                                 </div>
                             </div>
